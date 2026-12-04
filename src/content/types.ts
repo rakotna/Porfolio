@@ -18,7 +18,6 @@ export type FormText = {
   sending: string;
   success: string;
   error: string;
-  opened: string;
 };
 
 export type Content = {

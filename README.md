@@ -8,8 +8,8 @@ Site personnel bilingue (FR/EN) : https://www.rakotna.me
 
 ```bash
 npm install
-cp .env.example .env.local   # puis renseigner VITE_WEB3FORMS_KEY
-npm run dev
+npm run dev        # front seul
+vercel dev         # front + api/contact (voir plus bas)
 ```
 
 `npm run build` vérifie les types puis génère `dist/`.
@@ -29,6 +29,10 @@ Les couleurs sont définies une seule fois dans `tailwind.config.js` (`canvas`, 
 
 ## Formulaire de contact
 
-Le formulaire envoie via [Web3Forms](https://web3forms.com) quand `VITE_WEB3FORMS_KEY` est défini
-(en local dans `.env.local`, en production dans les variables d'environnement Vercel).
-Sans clé, il ouvre le client mail du visiteur.
+Le formulaire appelle `api/contact.ts`, une fonction serverless Vercel qui envoie l'email via
+[Resend](https://resend.com) depuis `contact@rakotna.me` (domaine vérifié par SPF et DKIM), avec
+l'adresse du visiteur en `Reply-To`.
+
+Variable à définir dans Vercel : `RESEND_API_KEY` (`CONTACT_TO` et `CONTACT_FROM` sont facultatifs, voir `.env.example`).
+Pour tester en local avec la fonction : `vercel env pull .env.local` puis `vercel dev`
+(`npm run dev` ne sert que le front).

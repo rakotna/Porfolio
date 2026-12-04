@@ -126,7 +126,6 @@ export const fr: Content = {
     sending: "Envoi en cours…",
     success: "Message envoyé, merci ! Je vous réponds rapidement par email.",
     error: "L'envoi a échoué. Réessayez ou écrivez directement à",
-    opened: "Votre application mail s'est ouverte. Si rien ne s'affiche, écrivez directement à",
   },
   a11y: {
     skipLink: "Aller au contenu",

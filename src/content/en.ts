@@ -126,7 +126,6 @@ export const en: Content = {
     sending: "Sending…",
     success: "Message sent, thank you! I'll get back to you by email shortly.",
     error: "Sending failed. Please try again or write directly to",
-    opened: "Your email client has opened. If nothing shows up, write directly to",
   },
   a11y: {
     skipLink: "Skip to content",

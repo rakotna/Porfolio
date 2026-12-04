@@ -2,17 +2,15 @@ import { useState, type FormEvent } from "react";
 import { PROFILE, type FormText } from "../content";
 import { TerminalBar } from "./TerminalBar";
 
-type Status = "idle" | "sending" | "success" | "error" | "mailto";
-
-const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
+type Status = "idle" | "sending" | "success" | "error";
 
 const field =
   "w-full rounded-md border border-line bg-canvas px-3 py-2.5 text-heading placeholder-muted focus:border-accent focus:outline-none focus-visible:ring-1 focus-visible:ring-accent";
 const label = "mb-1.5 block font-mono text-sm text-accent";
 
 /**
- * Envoie le message via Web3Forms si VITE_WEB3FORMS_KEY est défini,
- * sinon ouvre le client mail du visiteur (mailto) en secours.
+ * Envoie le message à la fonction serverless /api/contact (voir api/contact.ts),
+ * qui l'expédie par email via Resend depuis le domaine rakotna.me.
  */
 export function ContactForm({ form }: { form: FormText }) {
   const [name, setName] = useState("");
@@ -21,34 +19,17 @@ export function ContactForm({ form }: { form: FormText }) {
   const [botcheck, setBotcheck] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
 
-  function openMailClient() {
-    const subject = encodeURIComponent(`Projet : message de ${name}`);
-    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    setStatus("mailto");
-  }
-
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!WEB3FORMS_KEY) return openMailClient();
-
     setStatus("sending");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `Portfolio : message de ${name}`,
-          from_name: name,
-          name,
-          email,
-          message,
-          botcheck,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message, botcheck }),
       });
-      const data = (await res.json()) as { success?: boolean };
-      if (!res.ok || !data.success) throw new Error("submit failed");
+      const data = (await res.json()) as { ok?: boolean };
+      if (!res.ok || !data.ok) throw new Error("submit failed");
       setStatus("success");
       setName("");
       setEmail("");
@@ -72,6 +53,7 @@ export function ContactForm({ form }: { form: FormText }) {
             id="name"
             name="name"
             autoComplete="name"
+            maxLength={100}
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -87,6 +69,7 @@ export function ContactForm({ form }: { form: FormText }) {
             name="email"
             type="email"
             autoComplete="email"
+            maxLength={200}
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -102,6 +85,7 @@ export function ContactForm({ form }: { form: FormText }) {
             name="message"
             required
             rows={4}
+            maxLength={5000}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder={form.placeholder}
@@ -124,9 +108,9 @@ export function ContactForm({ form }: { form: FormText }) {
         </button>
         <div role="status" aria-live="polite" className="text-sm">
           {status === "success" && <p className="text-success">{form.success}</p>}
-          {(status === "error" || status === "mailto") && (
+          {status === "error" && (
             <p className="text-muted">
-              {status === "error" ? form.error : form.opened}{" "}
+              {form.error}{" "}
               <a href={`mailto:${PROFILE.email}`} className="focus-ring text-accent underline">
                 {PROFILE.email}
               </a>
