@@ -5,7 +5,9 @@ export type ProjectImage = { src: string; alt: string };
 export type Project = {
   name: string;
   tag: string;
-  text: string;
+  problem: string;
+  solution: string;
+  result: string;
   stack: string[];
   links: { label: string; href: string }[];
   images: ProjectImage[];
@@ -42,6 +44,7 @@ export type Content = {
     contact: string;
   };
   moreProjects: string;
+  caseLabels: { problem: string; solution: string; result: string };
   services: { title: string; text: string }[];
   projects: Project[];
   skills: Record<string, string[]>;

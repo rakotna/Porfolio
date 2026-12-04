@@ -5,7 +5,7 @@ export const fr: Content = {
   title: "Développeur IA & full-stack",
   pitch:
     "Je conçois des agents IA, des outils d'automatisation et des applications web pour l'agriculture et les PME. Du prototype au déploiement.",
-  availability: "Disponible · Antananarivo, Madagascar · à distance",
+  availability: "Freelance et CDI · Antananarivo · à distance",
   nav: [
     { href: "#projets", label: "Projets" },
     { href: "#services", label: "Services" },
@@ -30,6 +30,7 @@ export const fr: Content = {
     contact: "Contact",
   },
   moreProjects: "Autres projets et code source sur",
+  caseLabels: { problem: "Problème", solution: "Solution", result: "Résultat" },
   services: [
     {
       title: "Agents IA et automatisation",
@@ -49,7 +50,9 @@ export const fr: Content = {
       name: "Irooa",
       images: projectImages("irooa", "fr"),
       tag: "Marketplace agricole B2B",
-      text: "Plateforme complète avec agents IA autonomes : streaming, outils dynamiques, recherche web via SearXNG privé, serveur MCP. Sécurité (JWT HttpOnly, CSRF, TOTP) et 1 240+ tests. Migration vers AWS en cours.",
+      problem: "Producteurs et acheteurs agricoles échangent sans prix de référence, sans paiement sécurisé ni suivi des livraisons.",
+      solution: "Marketplace B2B avec prix estimé par IA, paiement séquestre et suivi de livraison. Agents IA autonomes (Pydantic AI, MCP, recherche web via SearXNG privé), toujours soumis à validation humaine.",
+      result: "Plateforme en production conçue de A à Z, avec plus de 1 240 tests automatisés et une sécurité JWT HttpOnly, CSRF et TOTP. Migration AWS en cours.",
       stack: ["Django", "FastAPI", "Pydantic AI", "React", "PostgreSQL", "Docker"],
       links: [{ label: "Voir la démo", href: "https://irooa.com" }],
     },
@@ -57,7 +60,9 @@ export const fr: Content = {
       name: "Arovoly",
       images: projectImages("arovoly", "fr"),
       tag: "Prototype · Télédétection agricole",
-      text: "Modèle d'IA qui estime la production selon la culture, la variété de semence, la saison, la météo et l'engrais, à partir de données satellitaires. Traçabilité des cultures incluse. Déployé en ligne.",
+      problem: "Estimer une récolte à l'avance, sans campagnes de mesures terrain coûteuses.",
+      solution: "Modèle d'IA qui croise imagerie satellite, culture, variété de semence, saison, météo et engrais. Traçabilité des cultures intégrée.",
+      result: "Prototype déployé en ligne (Vercel, Render), avec une démo accessible.",
       stack: ["Python", "Remote sensing", "Machine Learning", "Vercel", "Render"],
       links: [
         { label: "Voir la démo", href: "https://arovoly.vercel.app" },
@@ -68,7 +73,9 @@ export const fr: Content = {
       name: "Hack4Dev 2026",
       images: projectImages("hack4dev", "fr"),
       tag: "1er prix · Orange Digital Center",
-      text: "Classification de l'âge des bâtiments à partir de séries temporelles satellitaires Landsat. Prix Low-Data F1 et Best Average F1. Notebook reproductible livré.",
+      problem: "Dater des bâtiments à partir d'images satellites, avec très peu de données étiquetées et des villes qui ne se ressemblent pas.",
+      solution: "Modèle STAR : cubes spatio-temporels Landsat, harmonisation spectrale entre villes (Madrid → Amsterdam), LightGBM avec adaptation transductive.",
+      result: "1er prix, Best Low-Data F1 et Best Average F1. Notebook reproductible public sur Kaggle.",
       stack: ["LightGBM", "Landsat", "Python", "Séries temporelles"],
       links: [
         {
@@ -81,7 +88,9 @@ export const fr: Content = {
       name: "ScolarAI",
       images: projectImages("scolarai", "fr"),
       tag: "Projet de Master · Vision par ordinateur",
-      text: "Numérisation automatique de feuilles d'examen et de bulletins. TrOCR affiné sur l'écriture et les noms malgaches : F1 de 0,97 en reconnaissance, 0,85 sur le pipeline complet.",
+      problem: "Recopier à la main les notes des copies papier est lent et source d'erreurs.",
+      solution: "Détection des zones (YOLO11-OBB, docTR) puis lecture manuscrite avec TrOCR, affiné sur l'écriture et les noms malgaches. Application Flutter et API FastAPI.",
+      result: "F1 de 0,97 en reconnaissance manuscrite, et 0,85 sur l'ensemble du pipeline.",
       stack: ["YOLO11", "docTR", "TrOCR", "FastAPI", "Flutter"],
       links: [
         { label: "Code backend", href: "https://github.com/rakotna/ScolarAi_Back" },
@@ -148,11 +157,10 @@ export const fr: Content = {
     "1er prix Hack4Dev 2026, Data Science (Low-Data F1 et Best Average F1)",
     "1er prix Hackathon North Doany Discovery 2025 (RedShalk)",
     "2e prix Orange Summer Challenge 2026",
-    "Formation installation de caméras HIKVISION, certificat 2025",
     "Programme Héros AWS (montée en compétences AWS), en cours",
   ],
   contactText:
-    "Un projet d'automatisation, d'agent IA ou d'application ? Décrivez votre besoin, je réponds par email.",
+    "Je suis ouvert aux missions freelance comme aux postes en CDI, sur place ou à distance. Un projet d'agent IA, d'automatisation ou d'application, ou un poste à pourvoir ? Décrivez-le, je réponds par email.",
   form: {
     terminal: "nouveau-message",
     name: "Nom",

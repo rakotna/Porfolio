@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { PROFILE, type Content, type Lang } from "../content";
+import { LANG_PATH } from "../seo";
 
 const LANGS: { code: Lang; label: string; aria: string }[] = [
   { code: "fr", label: "FR", aria: "Passer en français" },
   { code: "en", label: "EN", aria: "Switch to English" },
 ];
 
-type Props = { c: Content; lang: Lang; setLang: (l: Lang) => void };
+type Props = { c: Content; lang: Lang };
 
-export function Header({ c, lang, setLang }: Props) {
+export function Header({ c, lang }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Fermer le menu mobile avec Échap
@@ -42,19 +43,19 @@ export function Header({ c, lang, setLang }: Props) {
             aria-label={c.a11y.langGroup}
           >
             {LANGS.map((l) => (
-              <button
+              <a
                 key={l.code}
-                type="button"
-                onClick={() => setLang(l.code)}
+                href={LANG_PATH[l.code]}
+                hrefLang={l.code}
+                lang={l.code}
                 className={`focus-ring rounded px-2.5 py-1 font-bold transition-colors ${
                   lang === l.code ? "bg-accent text-canvas shadow-sm" : "text-muted hover:text-heading"
                 }`}
-                aria-pressed={lang === l.code}
+                aria-current={lang === l.code ? "page" : undefined}
                 aria-label={l.aria}
-                lang={l.code}
               >
                 {l.label}
-              </button>
+              </a>
             ))}
           </div>
 

@@ -12,7 +12,15 @@ npm run dev        # front seul
 vercel dev         # front + api/contact (voir plus bas)
 ```
 
-`npm run build` vérifie les types puis génère `dist/`.
+`npm run build` vérifie les types, construit le site, puis **pré-rend** les pages en HTML statique
+(`scripts/prerender.mjs`) : `dist/index.html` (français, `/`) et `dist/en/index.html` (anglais, `/en/`),
+chacune avec ses balises SEO (titre, description, canonical, hreflang, Open Graph, JSON-LD), plus `dist/sitemap.xml`.
+
+## SEO
+
+- La langue vient de l'URL : `/` = FR, `/en/` = EN. Le bouton FR/EN est un simple lien.
+- Balises `<head>` et données structurées schema.org (`ProfilePage` + `Person`) : `src/seo.ts`.
+- Le sitemap est généré au build (date du jour), ne pas le recréer dans `public/`.
 
 ## Structure
 
@@ -20,7 +28,11 @@ vercel dev         # front + api/contact (voir plus bas)
 src/
   content/        textes et données (fr.ts, en.ts, profile.ts, types.ts)
   components/     Header, ContactForm, ProjectCard, SectionTitle, TerminalBar
-  Portfolio.tsx   la page
+  Portfolio.tsx   la page (reçoit la langue en prop)
+  main.tsx        client : hydrate le HTML pré-rendu
+  entry-server.tsx  rendu serveur utilisé au build
+  seo.ts          balises <head>, JSON-LD, chemins par langue
+scripts/prerender.mjs  génère les pages statiques et le sitemap
 public/           images, favicon, robots.txt, sitemap.xml
 ```
 

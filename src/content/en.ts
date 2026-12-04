@@ -5,7 +5,7 @@ export const en: Content = {
   title: "AI & Full-Stack Developer",
   pitch:
     "I build AI agents, automation tools, and web applications for agriculture and SMEs. From prototype to production.",
-  availability: "Available · Antananarivo, Madagascar · Remote",
+  availability: "Freelance & full-time · Antananarivo · Remote",
   nav: [
     { href: "#projets", label: "Projects" },
     { href: "#services", label: "Services" },
@@ -30,6 +30,7 @@ export const en: Content = {
     contact: "Contact",
   },
   moreProjects: "More projects and source code on",
+  caseLabels: { problem: "Problem", solution: "Solution", result: "Result" },
   services: [
     {
       title: "AI Agents & Automation",
@@ -49,7 +50,9 @@ export const en: Content = {
       name: "Irooa",
       images: projectImages("irooa", "en"),
       tag: "B2B Agri Marketplace",
-      text: "Full-scale platform powered by autonomous AI agents: real-time streaming, dynamic tools, web search via private SearXNG, MCP server. Robust security (JWT HttpOnly, CSRF, TOTP) and 1,240+ tests. AWS migration underway.",
+      problem: "Farm producers and buyers trade with no reference price, no secure payment and no delivery tracking.",
+      solution: "B2B marketplace with AI-estimated pricing, escrow payment and delivery tracking. Autonomous AI agents (Pydantic AI, MCP, web search via private SearXNG), always subject to human approval.",
+      result: "Production platform built end to end, with 1,240+ automated tests and JWT HttpOnly, CSRF and TOTP security. AWS migration underway.",
       stack: ["Django", "FastAPI", "Pydantic AI", "React", "PostgreSQL", "Docker"],
       links: [{ label: "Live Demo", href: "https://irooa.com" }],
     },
@@ -57,7 +60,9 @@ export const en: Content = {
       name: "Arovoly",
       images: projectImages("arovoly", "en"),
       tag: "Prototype · Agri Remote Sensing",
-      text: "AI model that estimates crop production based on crop type, seed variety, season, weather, and fertilizer from satellite imagery. Includes crop traceability. Deployed live.",
+      problem: "Forecasting a harvest ahead of time, without costly field surveys.",
+      solution: "AI model combining satellite imagery, crop type, seed variety, season, weather and fertilizer. Built-in crop traceability.",
+      result: "Prototype deployed online (Vercel, Render), with a public demo.",
       stack: ["Python", "Remote sensing", "Machine Learning", "Vercel", "Render"],
       links: [
         { label: "Live Demo", href: "https://arovoly.vercel.app" },
@@ -68,7 +73,9 @@ export const en: Content = {
       name: "Hack4Dev 2026",
       images: projectImages("hack4dev", "en"),
       tag: "1st Prize · Orange Digital Center",
-      text: "Building age classification using Landsat satellite time series. Low-Data F1 and Best Average F1 awards. Delivered with a fully reproducible notebook.",
+      problem: "Dating buildings from satellite imagery, with very little labelled data and cities that look nothing alike.",
+      solution: "STAR model: Landsat spatio-temporal cubes, cross-city spectral harmonisation (Madrid → Amsterdam), LightGBM with transductive adaptation.",
+      result: "1st prize, Best Low-Data F1 and Best Average F1. Reproducible notebook published on Kaggle.",
       stack: ["LightGBM", "Landsat", "Python", "Time Series"],
       links: [
         {
@@ -81,7 +88,9 @@ export const en: Content = {
       name: "ScolarAI",
       images: projectImages("scolarai", "en"),
       tag: "Master's Project · Computer Vision",
-      text: "Automated grading sheet and student report card digitization. TrOCR fine-tuned on Malagasy handwriting and names: 0.97 recognition F1, 0.85 full-pipeline F1.",
+      problem: "Copying grades from paper exam sheets by hand is slow and error-prone.",
+      solution: "Region detection (YOLO11-OBB, docTR) then handwriting recognition with TrOCR, fine-tuned on Malagasy handwriting and names. Flutter app and FastAPI backend.",
+      result: "0.97 F1 on handwriting recognition, 0.85 on the full pipeline.",
       stack: ["YOLO11", "docTR", "TrOCR", "FastAPI", "Flutter"],
       links: [
         { label: "Backend Code", href: "https://github.com/rakotna/ScolarAi_Back" },
@@ -148,11 +157,10 @@ export const en: Content = {
     "1st Prize Hack4Dev 2026, Data Science (Low-Data F1 & Best Average F1)",
     "1st Prize Hackathon North Doany Discovery 2025 (RedShalk)",
     "2nd Prize Orange Summer Challenge 2026",
-    "HIKVISION Camera Installation Certified, 2025",
     "AWS Heroes program (AWS upskilling), ongoing",
   ],
   contactText:
-    "Have an automation project, AI agent, or application in mind? Tell me about your needs, I reply promptly by email.",
+    "I'm open to freelance projects and full-time roles, on-site or remote. Have an AI agent, automation or application project, or an open position? Tell me about it and I'll reply by email.",
   form: {
     terminal: "new-message",
     name: "Name",

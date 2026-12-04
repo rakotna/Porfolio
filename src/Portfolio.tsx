@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { CONTENT, PROFILE, type Lang } from "./content";
 import { Header } from "./components/Header";
 import { TerminalBar } from "./components/TerminalBar";
@@ -6,33 +5,10 @@ import { SectionTitle } from "./components/SectionTitle";
 import { ProjectCard } from "./components/ProjectCard";
 import { ContactForm } from "./components/ContactForm";
 
-const LANG_KEY = "portfolio_lang";
-
-// localStorage peut lever une erreur (stockage bloqué, iframe tierce) : on ne doit jamais planter.
-function initialLang(): Lang {
-  try {
-    const saved = localStorage.getItem(LANG_KEY);
-    if (saved === "fr" || saved === "en") return saved;
-  } catch {
-    /* stockage indisponible */
-  }
-  return navigator.language?.startsWith("en") ? "en" : "fr";
-}
-
 const link = "focus-ring text-heading underline-offset-4 hover:text-accent hover:underline";
 
-export default function Portfolio() {
-  const [lang, setLang] = useState<Lang>(initialLang);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(LANG_KEY, lang);
-    } catch {
-      /* stockage indisponible */
-    }
-    document.documentElement.lang = lang;
-  }, [lang]);
-
+/** La langue vient de l'URL (/ = français, /en/ = anglais) : chaque version a sa propre page indexable. */
+export default function Portfolio({ lang }: { lang: Lang }) {
   const c = CONTENT[lang];
 
   return (
@@ -44,7 +20,7 @@ export default function Portfolio() {
         {c.a11y.skipLink}
       </a>
 
-      <Header c={c} lang={lang} setLang={setLang} />
+      <Header c={c} lang={lang} />
 
       <main id="top" tabIndex={-1} className="mx-auto max-w-6xl px-5 focus:outline-none">
         {/* Hero */}
@@ -101,7 +77,7 @@ export default function Portfolio() {
           <SectionTitle id="projets">{c.sections.projects}</SectionTitle>
           <div className="grid gap-6 md:grid-cols-2">
             {c.projects.map((p) => (
-              <ProjectCard key={p.name} p={p} a11y={c.a11y} />
+              <ProjectCard key={p.name} p={p} a11y={c.a11y} labels={c.caseLabels} />
             ))}
           </div>
           <p className="mt-6 text-sm text-muted">

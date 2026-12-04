@@ -3,9 +3,9 @@ import type { Content, Project } from "../content";
 import { TerminalBar } from "./TerminalBar";
 import { Gallery } from "./Gallery";
 
-type Props = { p: Project; a11y: Content["a11y"] };
+type Props = { p: Project; a11y: Content["a11y"]; labels: Content["caseLabels"] };
 
-export function ProjectCard({ p, a11y }: Props) {
+export function ProjectCard({ p, a11y, labels }: Props) {
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
   const cover = p.images[0];
 
@@ -40,7 +40,16 @@ export function ProjectCard({ p, a11y }: Props) {
       <div className="flex flex-1 flex-col p-5">
         <p className="mb-1 font-mono text-xs text-accent">{p.tag}</p>
         <h3 className="mb-3 font-mono text-lg font-bold text-heading">{p.name}</h3>
-        <p className="mb-5 text-[15px] leading-relaxed">{p.text}</p>
+        <dl className="mb-5 space-y-3 text-[15px] leading-relaxed">
+          {(["problem", "solution", "result"] as const).map((k) => (
+            <div key={k}>
+              <dt className={`font-mono text-xs ${k === "result" ? "text-success" : "text-muted"}`}>
+                {labels[k]}
+              </dt>
+              <dd className={k === "result" ? "text-heading" : undefined}>{p[k]}</dd>
+            </div>
+          ))}
+        </dl>
         <ul className="mt-auto flex flex-wrap gap-2" aria-label={a11y.technologies}>
           {p.stack.map((s) => (
             <li key={s} className="rounded bg-surface px-2 py-1 font-mono text-xs text-muted">
