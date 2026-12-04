@@ -5,11 +5,13 @@
  *
  * Variables d'environnement (Vercel > Settings > Environment Variables) :
  *   RESEND_API_KEY  clé secrète Resend (obligatoire, ne jamais la commiter)
- *   CONTACT_TO      destinataire (facultatif, par défaut l'email du profil)
- *   CONTACT_FROM    expéditeur (facultatif, par défaut "Portfolio <contact@rakotna.me>")
+ *   CONTACT_TO      destinataire (facultatif, par défaut DEFAULT_TO ci-dessous)
+ *   CONTACT_FROM    expéditeur (facultatif, par défaut DEFAULT_FROM ci-dessous)
  */
 
-import { PROFILE } from "../src/content/profile";
+// Fichier autonome : pas d'import local (le runtime ESM de Vercel exige des extensions .js).
+const DEFAULT_TO = "fanantenanaezra@gmail.com";
+const DEFAULT_FROM = "Portfolio <contact@rakotna.me>";
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -29,8 +31,8 @@ function escapeHtml(s: string) {
 
 export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO || PROFILE.email;
-  const from = process.env.CONTACT_FROM || "Portfolio <contact@rakotna.me>";
+  const to = process.env.CONTACT_TO || DEFAULT_TO;
+  const from = process.env.CONTACT_FROM || DEFAULT_FROM;
   if (!apiKey) {
     console.error("contact: variable RESEND_API_KEY manquante");
     return json({ ok: false, error: "server_config" }, 500);
