@@ -22,7 +22,9 @@ export const fr: Content = {
     projects: "Projets",
     services: "Services",
     journey: "Parcours",
+    experience: "Expérience",
     education: "Formation",
+    languages: "Langues",
     recognition: "Distinctions et certifications",
     contact: "Contact",
   },
@@ -90,6 +92,35 @@ export const fr: Content = {
     Données: ["PostgreSQL", "Redis", "MongoDB", "MySQL"],
     IoT: ["ESP32", "Arduino", "C/C++"],
   },
+  experience: [
+    {
+      company: "Sendbazar",
+      role: "Développeur full-stack, encadrement technique",
+      period: "2025 – 2026",
+      points: [
+        "ERP d'entreprise Softiceo et plateforme e-commerce Lovapi.",
+        "Encadrement d'une équipe de développeurs.",
+      ],
+      stack: ["Angular", "Spring Boot", "PostgreSQL", "React", "Laravel"],
+    },
+    {
+      company: "Hackathon North Doany Discovery",
+      role: "1re place, lead technique",
+      period: "2025",
+      points: ["Solution web et mobile de réservation touristique ; latence des APIs réduite de 40 %."],
+      stack: [],
+    },
+    {
+      company: "Val'OR",
+      role: "Stage, développeur mobile et API",
+      period: "2025",
+      points: [
+        "Application mobile Flutter : refonte de l'interface (+60 % d'amélioration de l'UX), prototypes Figma.",
+        "Création et documentation d'APIs REST ; encadrement d'un développeur.",
+      ],
+      stack: ["Flutter", "Dart", "Figma", "REST"],
+    },
+  ],
   education: [
     {
       title: "Master 2, Sécurité informatique et IA",
@@ -107,12 +138,13 @@ export const fr: Content = {
       period: "2021 – 2024",
     },
   ],
+  languages: "Français courant · Malagasy langue maternelle · Anglais professionnel",
   recognition: [
     "1er prix Hack4Dev 2026, Data Science (Low-Data F1 et Best Average F1)",
     "1er prix Hackathon North Doany Discovery 2025 (RedShalk)",
     "2e prix Orange Summer Challenge 2026",
     "Formation installation de caméras HIKVISION, certificat 2025",
-    "Programme Héros AWS, en cours",
+    "Programme Héros AWS (montée en compétences AWS), en cours",
   ],
   contactText:
     "Un projet d'automatisation, d'agent IA ou d'application ? Décrivez votre besoin, je réponds par email.",

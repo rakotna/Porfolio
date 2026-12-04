@@ -22,7 +22,9 @@ export const en: Content = {
     projects: "Projects",
     services: "Services",
     journey: "Journey",
+    experience: "Experience",
     education: "Education",
+    languages: "Languages",
     recognition: "Awards & Certifications",
     contact: "Contact",
   },
@@ -90,6 +92,35 @@ export const en: Content = {
     Data: ["PostgreSQL", "Redis", "MongoDB", "MySQL"],
     IoT: ["ESP32", "Arduino", "C/C++"],
   },
+  experience: [
+    {
+      company: "Sendbazar",
+      role: "Full-Stack Developer & Technical Lead",
+      period: "2025 – 2026",
+      points: [
+        "Softiceo enterprise ERP and Lovapi e-commerce platform.",
+        "Led a team of developers.",
+      ],
+      stack: ["Angular", "Spring Boot", "PostgreSQL", "React", "Laravel"],
+    },
+    {
+      company: "North Doany Discovery Hackathon",
+      role: "1st place, Technical Lead",
+      period: "2025",
+      points: ["Tourism booking web and mobile solution; cut API latency by 40%."],
+      stack: [],
+    },
+    {
+      company: "Val'OR",
+      role: "Mobile & API Developer Intern",
+      period: "2025",
+      points: [
+        "Flutter mobile app: UI redesign (+60% UX improvement), Figma prototypes.",
+        "Built and documented REST APIs; mentored a developer.",
+      ],
+      stack: ["Flutter", "Dart", "Figma", "REST"],
+    },
+  ],
   education: [
     {
       title: "Master 2 in Cybersecurity & AI",
@@ -103,16 +134,17 @@ export const en: Content = {
     },
     {
       title: "Bachelor's in Mathematics & Computer Science",
-      place: "University of Antsiranana, Valedictorian, Summa Cum Laude",
+      place: "University of Antsiranana, ranked first in class, highest honours",
       period: "2021 – 2024",
     },
   ],
+  languages: "French (fluent) · Malagasy (native) · English (professional)",
   recognition: [
     "1st Prize Hack4Dev 2026, Data Science (Low-Data F1 & Best Average F1)",
     "1st Prize Hackathon North Doany Discovery 2025 (RedShalk)",
     "2nd Prize Orange Summer Challenge 2026",
     "HIKVISION Camera Installation Certified, 2025",
-    "AWS Community Hero Program, ongoing",
+    "AWS Heroes program (AWS upskilling), ongoing",
   ],
   contactText:
     "Have an automation project, AI agent, or application in mind? Tell me about your needs, I reply promptly by email.",

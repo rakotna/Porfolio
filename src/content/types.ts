@@ -32,7 +32,9 @@ export type Content = {
     projects: string;
     services: string;
     journey: string;
+    experience: string;
     education: string;
+    languages: string;
     recognition: string;
     contact: string;
   };
@@ -40,7 +42,9 @@ export type Content = {
   services: { title: string; text: string }[];
   projects: Project[];
   skills: Record<string, string[]>;
+  experience: { company: string; role: string; period: string; points: string[]; stack: string[] }[];
   education: { title: string; place: string; period: string }[];
+  languages: string;
   recognition: string[];
   contactText: string;
   form: FormText;

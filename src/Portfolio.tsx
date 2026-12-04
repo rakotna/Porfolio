@@ -134,6 +134,40 @@ export default function Portfolio() {
         {/* Parcours */}
         <section aria-labelledby="parcours" className="scroll-mt-20 py-12">
           <SectionTitle id="parcours">{c.sections.journey}</SectionTitle>
+
+          {/* Expérience */}
+          <h3 className="mb-6 font-mono text-sm text-accent">{c.sections.experience}</h3>
+          <ol className="mb-14 space-y-8 border-l-2 border-line">
+            {c.experience.map((x) => (
+              <li key={x.company} className="relative pl-6">
+                <span
+                  className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-canvas"
+                  aria-hidden
+                />
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h4 className="font-mono text-base font-bold text-heading">
+                    {x.company} <span className="font-sans font-normal text-accent">· {x.role}</span>
+                  </h4>
+                  <p className="font-mono text-xs text-muted">{x.period}</p>
+                </div>
+                <ul className="mt-2 space-y-1 text-[15px] leading-relaxed">
+                  {x.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                {x.stack.length > 0 && (
+                  <ul className="mt-3 flex flex-wrap gap-2" aria-label={c.a11y.technologies}>
+                    {x.stack.map((t) => (
+                      <li key={t} className="rounded bg-surface px-2 py-1 font-mono text-xs text-muted">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="space-y-8">
               <div>
@@ -161,6 +195,10 @@ export default function Portfolio() {
                     </li>
                   ))}
                 </ul>
+              </div>
+              <div>
+                <h3 className="mb-4 font-mono text-sm text-accent">{c.sections.languages}</h3>
+                <p className="text-[15px]">{c.languages}</p>
               </div>
             </div>
 
