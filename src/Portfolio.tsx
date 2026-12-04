@@ -101,7 +101,7 @@ export default function Portfolio() {
           <SectionTitle id="projets">{c.sections.projects}</SectionTitle>
           <div className="grid gap-6 md:grid-cols-2">
             {c.projects.map((p) => (
-              <ProjectCard key={p.name} p={p} techLabel={c.a11y.technologies} />
+              <ProjectCard key={p.name} p={p} a11y={c.a11y} />
             ))}
           </div>
           <p className="mt-6 text-sm text-muted">

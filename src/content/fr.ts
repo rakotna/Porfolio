@@ -1,4 +1,5 @@
 import type { Content } from "./types";
+import { projectImages } from "./images";
 
 export const fr: Content = {
   title: "Développeur IA & full-stack",
@@ -46,6 +47,7 @@ export const fr: Content = {
   projects: [
     {
       name: "Irooa",
+      images: projectImages("irooa", "fr"),
       tag: "Marketplace agricole B2B",
       text: "Plateforme complète avec agents IA autonomes : streaming, outils dynamiques, recherche web via SearXNG privé, serveur MCP. Sécurité (JWT HttpOnly, CSRF, TOTP) et 1 240+ tests. Migration vers AWS en cours.",
       stack: ["Django", "FastAPI", "Pydantic AI", "React", "PostgreSQL", "Docker"],
@@ -53,6 +55,7 @@ export const fr: Content = {
     },
     {
       name: "Arovoly",
+      images: projectImages("arovoly", "fr"),
       tag: "Prototype · Télédétection agricole",
       text: "Modèle d'IA qui estime la production selon la culture, la variété de semence, la saison, la météo et l'engrais, à partir de données satellitaires. Traçabilité des cultures incluse. Déployé en ligne.",
       stack: ["Python", "Remote sensing", "Machine Learning", "Vercel", "Render"],
@@ -63,6 +66,7 @@ export const fr: Content = {
     },
     {
       name: "Hack4Dev 2026",
+      images: projectImages("hack4dev", "fr"),
       tag: "1er prix · Orange Digital Center",
       text: "Classification de l'âge des bâtiments à partir de séries temporelles satellitaires Landsat. Prix Low-Data F1 et Best Average F1. Notebook reproductible livré.",
       stack: ["LightGBM", "Landsat", "Python", "Séries temporelles"],
@@ -75,6 +79,7 @@ export const fr: Content = {
     },
     {
       name: "ScolarAI",
+      images: projectImages("scolarai", "fr"),
       tag: "Projet de Master · Vision par ordinateur",
       text: "Numérisation automatique de feuilles d'examen et de bulletins. TrOCR affiné sur l'écriture et les noms malgaches : F1 de 0,97 en reconnaissance, 0,85 sur le pipeline complet.",
       stack: ["YOLO11", "docTR", "TrOCR", "FastAPI", "Flutter"],
@@ -167,5 +172,12 @@ export const fr: Content = {
     closeMenu: "Fermer le menu",
     portrait: "Portrait de",
     technologies: "Technologies",
+    gallery: {
+      open: "Agrandir les captures de",
+      close: "Fermer la galerie",
+      prev: "Image précédente",
+      next: "Image suivante",
+      screenshots: "captures",
+    },
   },
 };

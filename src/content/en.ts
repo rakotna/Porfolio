@@ -1,4 +1,5 @@
 import type { Content } from "./types";
+import { projectImages } from "./images";
 
 export const en: Content = {
   title: "AI & Full-Stack Developer",
@@ -46,6 +47,7 @@ export const en: Content = {
   projects: [
     {
       name: "Irooa",
+      images: projectImages("irooa", "en"),
       tag: "B2B Agri Marketplace",
       text: "Full-scale platform powered by autonomous AI agents: real-time streaming, dynamic tools, web search via private SearXNG, MCP server. Robust security (JWT HttpOnly, CSRF, TOTP) and 1,240+ tests. AWS migration underway.",
       stack: ["Django", "FastAPI", "Pydantic AI", "React", "PostgreSQL", "Docker"],
@@ -53,6 +55,7 @@ export const en: Content = {
     },
     {
       name: "Arovoly",
+      images: projectImages("arovoly", "en"),
       tag: "Prototype · Agri Remote Sensing",
       text: "AI model that estimates crop production based on crop type, seed variety, season, weather, and fertilizer from satellite imagery. Includes crop traceability. Deployed live.",
       stack: ["Python", "Remote sensing", "Machine Learning", "Vercel", "Render"],
@@ -63,6 +66,7 @@ export const en: Content = {
     },
     {
       name: "Hack4Dev 2026",
+      images: projectImages("hack4dev", "en"),
       tag: "1st Prize · Orange Digital Center",
       text: "Building age classification using Landsat satellite time series. Low-Data F1 and Best Average F1 awards. Delivered with a fully reproducible notebook.",
       stack: ["LightGBM", "Landsat", "Python", "Time Series"],
@@ -75,6 +79,7 @@ export const en: Content = {
     },
     {
       name: "ScolarAI",
+      images: projectImages("scolarai", "en"),
       tag: "Master's Project · Computer Vision",
       text: "Automated grading sheet and student report card digitization. TrOCR fine-tuned on Malagasy handwriting and names: 0.97 recognition F1, 0.85 full-pipeline F1.",
       stack: ["YOLO11", "docTR", "TrOCR", "FastAPI", "Flutter"],
@@ -167,5 +172,12 @@ export const en: Content = {
     closeMenu: "Close menu",
     portrait: "Portrait of",
     technologies: "Technologies",
+    gallery: {
+      open: "Enlarge screenshots of",
+      close: "Close gallery",
+      prev: "Previous image",
+      next: "Next image",
+      screenshots: "screenshots",
+    },
   },
 };

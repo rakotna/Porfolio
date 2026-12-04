@@ -1,11 +1,14 @@
 export type Lang = "fr" | "en";
 
+export type ProjectImage = { src: string; alt: string };
+
 export type Project = {
   name: string;
   tag: string;
   text: string;
   stack: string[];
   links: { label: string; href: string }[];
+  images: ProjectImage[];
 };
 
 export type FormText = {
@@ -56,5 +59,6 @@ export type Content = {
     closeMenu: string;
     portrait: string;
     technologies: string;
+    gallery: { open: string; close: string; prev: string; next: string; screenshots: string };
   };
 };
