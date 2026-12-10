@@ -109,11 +109,11 @@ export const fr: Content = {
   experience: [
     {
       company: "Sendbazar",
-      role: "Développeur full-stack, encadrement technique",
+      role: "Développeur full-stack",
       period: "2025 – 2026",
       points: [
-        "ERP d'entreprise Softiceo et plateforme e-commerce Lovapi.",
-        "Encadrement d'une équipe de développeurs.",
+        "Softiceo : développement d'une plateforme de gestion d'entreprise couvrant les RH, la gestion de projets, les devis, la facturation et le CRM clients/fournisseurs (Angular, Spring Boot, PostgreSQL).",
+        "Lovapi : participation à la migration de la marketplace multi-vendeurs de WordPress vers une architecture React/TypeScript et Laravel, sur des tâches front-end et back-end.",
       ],
       stack: ["Angular", "Spring Boot", "PostgreSQL", "React", "Laravel"],
     },

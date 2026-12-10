@@ -109,11 +109,11 @@ export const en: Content = {
   experience: [
     {
       company: "Sendbazar",
-      role: "Full-Stack Developer & Technical Lead",
+      role: "Full-Stack Developer",
       period: "2025 – 2026",
       points: [
-        "Softiceo enterprise ERP and Lovapi e-commerce platform.",
-        "Led a team of developers.",
+        "Softiceo: built business-management modules covering HR, project management, quotes, invoicing and customer/supplier CRM (Angular, Spring Boot, PostgreSQL).",
+        "Lovapi: contributed to migrating a multi-vendor marketplace from WordPress to a React/TypeScript and Laravel stack, working across front end and back end.",
       ],
       stack: ["Angular", "Spring Boot", "PostgreSQL", "React", "Laravel"],
     },
