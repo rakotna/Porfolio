@@ -4,7 +4,7 @@ import { projectImages } from "./images";
 export const fr: Content = {
   title: "Développeur IA & full-stack",
   pitch:
-    "Je conçois des agents IA, des outils d'automatisation et des applications web pour l'agriculture et les PME. Du prototype au déploiement.",
+    "Avec 3 ans d'expérience en production, je conçois des agents IA, des workflows d'automatisation et des applications web et mobiles, du prototype au déploiement.",
   availability: "Freelance et CDI · Antananarivo · à distance",
   nav: [
     { href: "#projets", label: "Projets" },
@@ -17,7 +17,7 @@ export const fr: Content = {
   facts: [
     { value: "1 240+", label: "tests automatisés sur Irooa" },
     { value: "F1 0,97", label: "reconnaissance manuscrite, ScolarAI" },
-    { value: "3 podiums", label: "Hack4Dev et hackathons (2025–2026)" },
+    { value: "4 podiums", label: "Hack4Dev et hackathons (2025–2026)" },
   ],
   sections: {
     projects: "Projets",
@@ -34,11 +34,11 @@ export const fr: Content = {
   services: [
     {
       title: "Agents IA et automatisation",
-      text: "Agents connectés à vos outils (Pydantic AI, MCP, n8n, Make), recherche web, traitement de documents, tâches répétitives supprimées.",
+      text: "Agents connectés à vos outils (Pydantic AI, OpenRouter, MCP, n8n, webhooks, cron), recherche web via SearXNG, traitement de documents, tâches répétitives supprimées.",
     },
     {
       title: "Sites web et applications",
-      text: "Sites vitrines, boutiques en ligne, tableaux de bord et applications mobiles avec React, Angular, Django, FastAPI, Spring Boot et Flutter.",
+      text: "Sites vitrines, boutiques en ligne, tableaux de bord et applications mobiles avec React, TypeScript, Node.js, Angular, Django, FastAPI, Spring Boot, Flutter et Kotlin.",
     },
     {
       title: "Données, satellite et IA appliquée",
@@ -51,19 +51,19 @@ export const fr: Content = {
       images: projectImages("irooa", "fr"),
       tag: "Marketplace agricole B2B",
       problem: "Producteurs et acheteurs agricoles échangent sans prix de référence, sans paiement sécurisé ni suivi des livraisons.",
-      solution: "Marketplace B2B avec prix estimé par IA, paiement séquestre et suivi de livraison. Agents IA autonomes (Pydantic AI, MCP, recherche web via SearXNG privé), toujours soumis à validation humaine.",
-      result: "Plateforme en production conçue de A à Z, avec plus de 1 240 tests automatisés et une sécurité JWT HttpOnly, CSRF et TOTP. Migration AWS en cours.",
-      stack: ["Django", "FastAPI", "Pydantic AI", "React", "PostgreSQL", "Docker"],
+      solution: "Marketplace B2B avec prédiction LightGBM (25 083 relevés), capteurs IoT ESP32, paiement séquestre à machine à états et agents IA (Pydantic AI, OpenRouter, MCP, SearXNG privé).",
+      result: "Plateforme multi-cloud conçue de A à Z sur 16 applications Django, couverte par plus de 1 240 tests automatisés et sécurisée (JWT HttpOnly, CSRF, TOTP). Migration AWS en cours.",
+      stack: ["Django", "FastAPI", "Pydantic AI", "React", "TypeScript", "PostgreSQL", "Docker"],
       links: [{ label: "Voir la démo", href: "https://irooa.com" }],
     },
     {
       name: "Arovoly",
       images: projectImages("arovoly", "fr"),
-      tag: "Prototype · Télédétection agricole",
-      problem: "Estimer une récolte à l'avance, sans campagnes de mesures terrain coûteuses.",
-      solution: "Modèle d'IA qui croise imagerie satellite, culture, variété de semence, saison, météo et engrais. Traçabilité des cultures intégrée.",
-      result: "Prototype déployé en ligne (Vercel, Render), avec une démo accessible.",
-      stack: ["Python", "Remote sensing", "Machine Learning", "Vercel", "Render"],
+      tag: "Application web · Suivi & estimation agricole",
+      problem: "Estimer une récolte à l'avance et suivre les parcelles sans campagnes de mesures terrain coûteuses.",
+      solution: "Interface web et suivi des données de cultures couplés à un modèle d'estimation basé sur les cultures, semences, saisons, météo et engrais.",
+      result: "Prototype web de traçabilité et d'estimation déployé en ligne (Vercel, Render), avec une démo accessible.",
+      stack: ["React", "Python", "Machine Learning", "Vercel", "Render"],
       links: [
         { label: "Voir la démo", href: "https://arovoly.vercel.app" },
         { label: "Code", href: "https://github.com/rakotna/arovoly" },
@@ -89,24 +89,54 @@ export const fr: Content = {
       images: projectImages("scolarai", "fr"),
       tag: "Projet de Master · Vision par ordinateur",
       problem: "Recopier à la main les notes des copies papier est lent et source d'erreurs.",
-      solution: "Détection des zones (YOLO11-OBB, docTR) puis lecture manuscrite avec TrOCR, affiné sur l'écriture et les noms malgaches. Application Flutter et API FastAPI.",
+      solution: "Détection des zones (YOLO11s-OBB, docTR) puis lecture manuscrite avec TrOCR, affiné sur l'écriture et les patronymes malgaches. Client mobile Flutter, API FastAPI et PostgreSQL.",
       result: "F1 de 0,97 en reconnaissance manuscrite, et 0,85 sur l'ensemble du pipeline.",
-      stack: ["YOLO11", "docTR", "TrOCR", "FastAPI", "Flutter"],
+      stack: ["YOLO11s-OBB", "docTR", "TrOCR", "FastAPI", "PostgreSQL", "Flutter"],
       links: [
         { label: "Code backend", href: "https://github.com/rakotna/ScolarAi_Back" },
         { label: "Code mobile", href: "https://github.com/rakotna/M1-projet" },
       ],
     },
+    {
+      name: "Signmada",
+      images: [],
+      tag: "3e place · Hackathon Redshalk Inclusion 2026",
+      problem: "L'apprentissage et la communication en langue des signes malagasy manquent d'outils mobiles utilisables sans connexion.",
+      solution: "Application Android hors ligne (Kotlin) avec dictionnaire de 871 signes, reconnaissance par caméra, générateur de texte entraîné sur Wikipédia et fonctions STT/TTS en malagasy.",
+      result: "3e place au Hackathon Redshalk Inclusion 2026 avec une solution complète 100 % hors ligne.",
+      stack: ["Kotlin", "Android", "Computer Vision", "STT / TTS", "Hors ligne"],
+      links: [],
+    },
+    {
+      name: "Poster Interreg 2026",
+      images: [],
+      tag: "2e colloque international · Université d'Antananarivo",
+      problem: "Garantir la traçabilité et la certification d'accords négociés par des agents autonomes autour d'un prix prédit.",
+      solution: "Architecture couplant prédiction LightGBM, contre-offre déterministe bornée, empreinte SHA-256 en JSON canonique, ancrage sur chaîne, IPFS et preuve ZK-SNARK d'intervalle.",
+      result: "Travaux présentés au 2e colloque international Interreg 2026 (coauteurs : A. Rakotoarimanga, H. F. Rakotomalala).",
+      stack: ["LightGBM", "SHA-256", "IPFS", "ZK-SNARK", "LaTeX"],
+      links: [],
+    },
   ],
   skills: {
-    IA: ["Pydantic AI", "OpenRouter", "MCP", "n8n", "YOLO", "TrOCR", "LightGBM"],
-    "Back-end": ["Python", "Django / DRF", "FastAPI", "Spring Boot", "Node.js"],
-    "Front-end": ["React", "Angular", "TypeScript", "Tailwind", "Flutter", "React Native"],
-    Cloud: ["AWS (en cours)", "Docker", "GitHub Actions", "Vercel", "Cloudflare"],
-    Données: ["PostgreSQL", "Redis", "MongoDB", "MySQL"],
+    "IA & Automatisation": ["Pydantic AI", "OpenRouter", "MCP", "SearXNG", "n8n", "Webhooks & Cron", "YOLO11s-OBB", "docTR", "TrOCR", "LightGBM", "STT / TTS"],
+    "Back-end": ["Python", "Django / DRF", "FastAPI", "Spring Boot", "Java", "Node.js", "Laravel"],
+    "Front-end & Mobile": ["React", "TypeScript", "Vite", "Redux Toolkit", "Tailwind", "Angular", "Flutter", "Kotlin / Android", "React Native", "Figma"],
+    Cloud: ["AWS (en cours)", "Docker", "GitHub Actions", "Heroku", "Railway", "Vercel", "Cloudflare"],
+    "Qualité & Données": ["PostgreSQL", "Redis", "MongoDB", "MySQL", "Pytest (1 240+)", "Vitest", "MSW", "JWT / CSRF / TOTP"],
     IoT: ["ESP32", "Arduino", "C/C++"],
   },
   experience: [
+    {
+      company: "Orange Summer Challenge",
+      role: "Stage, développeur full-stack & IA",
+      period: "2026",
+      points: [
+        "Conception et développement des fonctionnalités IA et des automatisations (webhooks, workflows n8n, tâches planifiées cron) : rapport hebdomadaire, mise en relation des clients, relance des lots dormants et assistant IA avec Pydantic AI et OpenRouter.",
+        "Développement collaboratif du site web (front-end et back-end) et déploiement sécurisé sur Heroku, Cloudflare et Railway.",
+      ],
+      stack: ["Pydantic AI", "n8n", "OpenRouter", "Heroku", "Cloudflare", "Railway"],
+    },
     {
       company: "Sendbazar",
       role: "Développeur full-stack",
@@ -115,30 +145,39 @@ export const fr: Content = {
         "Softiceo : développement d'une plateforme de gestion d'entreprise couvrant les RH, la gestion de projets, les devis, la facturation et le CRM clients/fournisseurs (Angular, Spring Boot, PostgreSQL).",
         "Lovapi : participation à la migration de la marketplace multi-vendeurs de WordPress vers une architecture React/TypeScript et Laravel, sur des tâches front-end et back-end.",
       ],
-      stack: ["Angular", "Spring Boot", "PostgreSQL", "React", "Laravel"],
+      stack: ["Angular", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Laravel"],
     },
     {
       company: "Hackathon North Doany Discovery",
       role: "1re place, lead technique",
       period: "2025",
-      points: ["Solution web et mobile de réservation touristique ; latence des APIs réduite de 40 %."],
+      points: ["Conception d'une solution web/mobile de réservation touristique en lead technique d'équipe ; optimisation des requêtes et réduction de 40 % de la latence des APIs."],
       stack: [],
     },
     {
       company: "Val'OR",
-      role: "Stage, développeur mobile et API",
+      role: "Stage, développeur mobile et API, encadrement d'un développeur",
       period: "2025",
       points: [
-        "Application mobile Flutter : refonte de l'interface (+60 % d'amélioration de l'UX), prototypes Figma.",
+        "Application mobile Flutter/Dart : refonte de l'interface (+60 % d'amélioration UX sur prototypes Figma).",
         "Création et documentation d'APIs REST ; encadrement d'un développeur.",
       ],
       stack: ["Flutter", "Dart", "Figma", "REST"],
+    },
+    {
+      company: "Freelance & Projets Clients",
+      role: "Développeur Full-Stack & IA",
+      period: "2023 – 2025",
+      points: [
+        "Développement de solutions métier sur mesure (Python/FastAPI, Django, React, PostgreSQL), déploiement cloud et réduction de 40 % de la latence sur des architectures API critiques.",
+      ],
+      stack: ["Python", "FastAPI", "Django", "React", "PostgreSQL"],
     },
   ],
   education: [
     {
       title: "Master 2, Sécurité informatique et IA",
-      place: "Université d'Antsiranana",
+      place: "ENSET, Université d'Antsiranana",
       period: "en cours",
     },
     {
@@ -148,16 +187,17 @@ export const fr: Content = {
     },
     {
       title: "Licence Mathématiques-Informatique",
-      place: "Université d'Antsiranana, major de promotion, mention Très Bien",
+      place: "ENSET, Université d'Antsiranana, major de promotion, mention Très Bien",
       period: "2021 – 2024",
     },
   ],
   languages: "Français courant · Malagasy langue maternelle · Anglais professionnel",
   recognition: [
     "1er prix Hack4Dev 2026, Data Science (Low-Data F1 et Best Average F1)",
-    "1er prix Hackathon North Doany Discovery 2025 (RedShalk)",
-    "2e prix Orange Summer Challenge 2026",
-    "Programme Héros AWS (montée en compétences AWS), en cours",
+    "2e prix Orange Summer Challenge 2026 (accélération business, hackathon national)",
+    "3e place Hackathon Redshalk Inclusion 2026 (Signmada, application Android hors ligne)",
+    "1er prix Hackathon North Doany Discovery 2025 (innovation technologique, lead technique)",
+    "Programme Héros AWS (montée en compétences et migration cloud AWS), en cours",
   ],
   contactText:
     "Je suis ouvert aux missions freelance comme aux postes en CDI, sur place ou à distance. Un projet d'agent IA, d'automatisation ou d'application, ou un poste à pourvoir ? Décrivez-le, je réponds par email.",

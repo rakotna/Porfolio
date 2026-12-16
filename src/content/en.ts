@@ -4,7 +4,7 @@ import { projectImages } from "./images";
 export const en: Content = {
   title: "AI & Full-Stack Developer",
   pitch:
-    "I build AI agents, automation tools, and web applications for agriculture and SMEs. From prototype to production.",
+    "With 3 years of production experience, I build AI agents, automation workflows, and web and mobile applications, from prototype to deployment.",
   availability: "Freelance & full-time · Antananarivo · Remote",
   nav: [
     { href: "#projets", label: "Projects" },
@@ -17,7 +17,7 @@ export const en: Content = {
   facts: [
     { value: "1,240+", label: "automated tests on Irooa" },
     { value: "F1 0.97", label: "handwriting recognition, ScolarAI" },
-    { value: "3 podiums", label: "Hack4Dev & hackathons (2025–2026)" },
+    { value: "4 podiums", label: "Hack4Dev & hackathons (2025–2026)" },
   ],
   sections: {
     projects: "Projects",
@@ -34,11 +34,11 @@ export const en: Content = {
   services: [
     {
       title: "AI Agents & Automation",
-      text: "Agents connected to your tools (Pydantic AI, MCP, n8n, Make), live web search, document parsing, eliminating repetitive tasks.",
+      text: "Agents connected to your tools (Pydantic AI, OpenRouter, MCP, n8n, webhooks, cron), live web search via SearXNG, document parsing, eliminating repetitive tasks.",
     },
     {
       title: "Web & Mobile Applications",
-      text: "Showcase sites, online stores, interactive dashboards, and mobile apps built with React, Angular, Django, FastAPI, Spring Boot, and Flutter.",
+      text: "Showcase sites, online stores, interactive dashboards, and mobile apps built with React, TypeScript, Node.js, Angular, Django, FastAPI, Spring Boot, Flutter, and Kotlin.",
     },
     {
       title: "Data, Satellite & Applied AI",
@@ -51,19 +51,19 @@ export const en: Content = {
       images: projectImages("irooa", "en"),
       tag: "B2B Agri Marketplace",
       problem: "Farm producers and buyers trade with no reference price, no secure payment and no delivery tracking.",
-      solution: "B2B marketplace with AI-estimated pricing, escrow payment and delivery tracking. Autonomous AI agents (Pydantic AI, MCP, web search via private SearXNG), always subject to human approval.",
-      result: "Production platform built end to end, with 1,240+ automated tests and JWT HttpOnly, CSRF and TOTP security. AWS migration underway.",
-      stack: ["Django", "FastAPI", "Pydantic AI", "React", "PostgreSQL", "Docker"],
+      solution: "B2B marketplace with LightGBM price prediction (25,083 records), ESP32 IoT sensors, state-machine escrow, and AI agents (Pydantic AI, OpenRouter, MCP, private SearXNG).",
+      result: "Multi-cloud platform built end to end across 16 Django apps, covered by 1,240+ automated tests and JWT HttpOnly, CSRF and TOTP security. AWS migration underway.",
+      stack: ["Django", "FastAPI", "Pydantic AI", "React", "TypeScript", "PostgreSQL", "Docker"],
       links: [{ label: "Live Demo", href: "https://irooa.com" }],
     },
     {
       name: "Arovoly",
       images: projectImages("arovoly", "en"),
-      tag: "Prototype · Agri Remote Sensing",
-      problem: "Forecasting a harvest ahead of time, without costly field surveys.",
-      solution: "AI model combining satellite imagery, crop type, seed variety, season, weather and fertilizer. Built-in crop traceability.",
-      result: "Prototype deployed online (Vercel, Render), with a public demo.",
-      stack: ["Python", "Remote sensing", "Machine Learning", "Vercel", "Render"],
+      tag: "Web App · Agri Tracking & Forecasting",
+      problem: "Forecasting a harvest ahead of time and tracking plots without costly field surveys.",
+      solution: "Web interface and crop data tracking paired with an estimation model based on crop type, seed variety, season, weather, and fertilizer.",
+      result: "Traceability and forecasting web prototype deployed online (Vercel, Render), with a public demo.",
+      stack: ["React", "Python", "Machine Learning", "Vercel", "Render"],
       links: [
         { label: "Live Demo", href: "https://arovoly.vercel.app" },
         { label: "Source Code", href: "https://github.com/rakotna/arovoly" },
@@ -89,24 +89,54 @@ export const en: Content = {
       images: projectImages("scolarai", "en"),
       tag: "Master's Project · Computer Vision",
       problem: "Copying grades from paper exam sheets by hand is slow and error-prone.",
-      solution: "Region detection (YOLO11-OBB, docTR) then handwriting recognition with TrOCR, fine-tuned on Malagasy handwriting and names. Flutter app and FastAPI backend.",
+      solution: "Region detection (YOLO11s-OBB, docTR) then handwriting recognition with TrOCR, fine-tuned on Malagasy handwriting and surnames. Flutter mobile client, FastAPI backend, and PostgreSQL.",
       result: "0.97 F1 on handwriting recognition, 0.85 on the full pipeline.",
-      stack: ["YOLO11", "docTR", "TrOCR", "FastAPI", "Flutter"],
+      stack: ["YOLO11s-OBB", "docTR", "TrOCR", "FastAPI", "PostgreSQL", "Flutter"],
       links: [
         { label: "Backend Code", href: "https://github.com/rakotna/ScolarAi_Back" },
         { label: "Mobile Code", href: "https://github.com/rakotna/M1-projet" },
       ],
     },
+    {
+      name: "Signmada",
+      images: [],
+      tag: "3rd Place · Redshalk Inclusion 2026 Hackathon",
+      problem: "Learning and communicating in Malagasy Sign Language lacks mobile tools that work without internet access.",
+      solution: "Offline Android app (Kotlin) featuring an 871-sign dictionary, camera-based sign recognition, a Wikipedia-trained text generator, and Malagasy STT/TTS voice features.",
+      result: "3rd place at the Redshalk Inclusion 2026 Hackathon with a complete offline solution.",
+      stack: ["Kotlin", "Android", "Computer Vision", "STT / TTS", "Offline"],
+      links: [],
+    },
+    {
+      name: "Interreg Poster 2026",
+      images: [],
+      tag: "2nd International Colloquium · University of Antananarivo",
+      problem: "Ensuring traceability and certification for agreements negotiated by autonomous agents around a predicted price.",
+      solution: "Three-part architecture combining LightGBM price prediction, bounded deterministic counteroffers, canonical JSON SHA-256 hashing, on-chain anchoring, IPFS, and ZK-SNARK range proofs.",
+      result: "Presented at the 2nd Interreg International Colloquium 2026 (co-authors: A. Rakotoarimanga, H. F. Rakotomalala).",
+      stack: ["LightGBM", "SHA-256", "IPFS", "ZK-SNARK", "LaTeX"],
+      links: [],
+    },
   ],
   skills: {
-    AI: ["Pydantic AI", "OpenRouter", "MCP", "n8n", "YOLO", "TrOCR", "LightGBM"],
-    "Back-end": ["Python", "Django / DRF", "FastAPI", "Spring Boot", "Node.js"],
-    "Front-end": ["React", "Angular", "TypeScript", "Tailwind", "Flutter", "React Native"],
-    Cloud: ["AWS (ongoing)", "Docker", "GitHub Actions", "Vercel", "Cloudflare"],
-    Data: ["PostgreSQL", "Redis", "MongoDB", "MySQL"],
+    "AI & Automation": ["Pydantic AI", "OpenRouter", "MCP", "SearXNG", "n8n", "Webhooks & Cron", "YOLO11s-OBB", "docTR", "TrOCR", "LightGBM", "STT / TTS"],
+    "Back-end": ["Python", "Django / DRF", "FastAPI", "Spring Boot", "Java", "Node.js", "Laravel"],
+    "Front-end & Mobile": ["React", "TypeScript", "Vite", "Redux Toolkit", "Tailwind", "Angular", "Flutter", "Kotlin / Android", "React Native", "Figma"],
+    Cloud: ["AWS (ongoing)", "Docker", "GitHub Actions", "Heroku", "Railway", "Vercel", "Cloudflare"],
+    "Quality & Data": ["PostgreSQL", "Redis", "MongoDB", "MySQL", "Pytest (1,240+)", "Vitest", "MSW", "JWT / CSRF / TOTP"],
     IoT: ["ESP32", "Arduino", "C/C++"],
   },
   experience: [
+    {
+      company: "Orange Summer Challenge",
+      role: "Intern, Full-Stack & AI Developer",
+      period: "2026",
+      points: [
+        "Designed and built AI features and automations (webhooks, n8n workflows, scheduled cron jobs): weekly reporting, customer matchmaking, dormant-lot re-engagement, and AI assistant with Pydantic AI and OpenRouter.",
+        "Collaborative front-end and back-end website development and secure deployment on Heroku, Cloudflare, and Railway.",
+      ],
+      stack: ["Pydantic AI", "n8n", "OpenRouter", "Heroku", "Cloudflare", "Railway"],
+    },
     {
       company: "Sendbazar",
       role: "Full-Stack Developer",
@@ -115,30 +145,39 @@ export const en: Content = {
         "Softiceo: built business-management modules covering HR, project management, quotes, invoicing and customer/supplier CRM (Angular, Spring Boot, PostgreSQL).",
         "Lovapi: contributed to migrating a multi-vendor marketplace from WordPress to a React/TypeScript and Laravel stack, working across front end and back end.",
       ],
-      stack: ["Angular", "Spring Boot", "PostgreSQL", "React", "Laravel"],
+      stack: ["Angular", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Laravel"],
     },
     {
       company: "North Doany Discovery Hackathon",
       role: "1st place, Technical Lead",
       period: "2025",
-      points: ["Tourism booking web and mobile solution; cut API latency by 40%."],
+      points: ["Designed a web/mobile tourism booking solution as technical lead; optimized queries and reduced API latency by 40%."],
       stack: [],
     },
     {
       company: "Val'OR",
-      role: "Mobile & API Developer Intern",
+      role: "Mobile & API Developer Intern, Mentoring a Developer",
       period: "2025",
       points: [
-        "Flutter mobile app: UI redesign (+60% UX improvement), Figma prototypes.",
+        "Flutter/Dart mobile app: UI redesign (+60% UX improvement across Figma prototypes).",
         "Built and documented REST APIs; mentored a developer.",
       ],
       stack: ["Flutter", "Dart", "Figma", "REST"],
+    },
+    {
+      company: "Freelance & Client Projects",
+      role: "Full-Stack & AI Developer",
+      period: "2023 – 2025",
+      points: [
+        "Built custom business solutions (Python/FastAPI, Django, React, PostgreSQL), managed cloud deployment, and cut latency by 40% across critical API architectures.",
+      ],
+      stack: ["Python", "FastAPI", "Django", "React", "PostgreSQL"],
     },
   ],
   education: [
     {
       title: "Master 2 in Cybersecurity & AI",
-      place: "University of Antsiranana",
+      place: "ENSET, University of Antsiranana",
       period: "in progress",
     },
     {
@@ -148,16 +187,17 @@ export const en: Content = {
     },
     {
       title: "Bachelor's in Mathematics & Computer Science",
-      place: "University of Antsiranana, ranked first in class, highest honours",
+      place: "ENSET, University of Antsiranana, valedictorian, highest honours",
       period: "2021 – 2024",
     },
   ],
   languages: "French (fluent) · Malagasy (native) · English (professional)",
   recognition: [
     "1st Prize Hack4Dev 2026, Data Science (Low-Data F1 & Best Average F1)",
-    "1st Prize Hackathon North Doany Discovery 2025 (RedShalk)",
-    "2nd Prize Orange Summer Challenge 2026",
-    "AWS Heroes program (AWS upskilling), ongoing",
+    "2nd Prize Orange Summer Challenge 2026 (business acceleration, national hackathon)",
+    "3rd Place Redshalk Inclusion 2026 Hackathon (Signmada, offline Android app)",
+    "1st Prize North Doany Discovery 2025 Hackathon (technological innovation, technical lead)",
+    "AWS Heroes program (AWS cloud upskilling & migration), ongoing",
   ],
   contactText:
     "I'm open to freelance projects and full-time roles, on-site or remote. Have an AI agent, automation or application project, or an open position? Tell me about it and I'll reply by email.",
