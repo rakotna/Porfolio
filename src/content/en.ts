@@ -99,7 +99,7 @@ export const en: Content = {
     },
     {
       name: "Signmada",
-      images: [],
+      images: projectImages("signmada", "en"),
       tag: "3rd Place · Redshalk Inclusion 2026 Hackathon",
       problem: "Learning and communicating in Malagasy Sign Language lacks mobile tools that work without internet access.",
       solution: "Offline Android app (Kotlin) featuring an 871-sign dictionary, camera-based sign recognition, a Wikipedia-trained text generator, and Malagasy STT/TTS voice features.",
@@ -109,7 +109,7 @@ export const en: Content = {
     },
     {
       name: "Interreg Poster 2026",
-      images: [],
+      images: projectImages("interreg", "en"),
       tag: "2nd International Colloquium · University of Antananarivo",
       problem: "Ensuring traceability and certification for agreements negotiated by autonomous agents around a predicted price.",
       solution: "Three-part architecture combining LightGBM price prediction, bounded deterministic counteroffers, canonical JSON SHA-256 hashing, on-chain anchoring, IPFS, and ZK-SNARK range proofs.",

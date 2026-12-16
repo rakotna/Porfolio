@@ -99,7 +99,7 @@ export const fr: Content = {
     },
     {
       name: "Signmada",
-      images: [],
+      images: projectImages("signmada", "fr"),
       tag: "3e place · Hackathon Redshalk Inclusion 2026",
       problem: "L'apprentissage et la communication en langue des signes malagasy manquent d'outils mobiles utilisables sans connexion.",
       solution: "Application Android hors ligne (Kotlin) avec dictionnaire de 871 signes, reconnaissance par caméra, générateur de texte entraîné sur Wikipédia et fonctions STT/TTS en malagasy.",
@@ -109,7 +109,7 @@ export const fr: Content = {
     },
     {
       name: "Poster Interreg 2026",
-      images: [],
+      images: projectImages("interreg", "fr"),
       tag: "2e colloque international · Université d'Antananarivo",
       problem: "Garantir la traçabilité et la certification d'accords négociés par des agents autonomes autour d'un prix prédit.",
       solution: "Architecture couplant prédiction LightGBM, contre-offre déterministe bornée, empreinte SHA-256 en JSON canonique, ancrage sur chaîne, IPFS et preuve ZK-SNARK d'intervalle.",

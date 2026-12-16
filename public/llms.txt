@@ -1,0 +1,28 @@
+# Ezra Fanantenana Rakotoarimanga — Portfolio (rakotna.me)
+
+> AI & Full-Stack Developer (3 years of production experience) based in Antananarivo, Madagascar. Open to freelance projects and full-time roles (on-site or remote).
+
+- Website (FR): https://www.rakotna.me/
+- Website (EN): https://www.rakotna.me/en/
+- GitHub: https://github.com/rakotna
+- LinkedIn: https://www.linkedin.com/in/rakotoarimanga-ezra-fanantenana-85b7093a3/
+- Kaggle: https://www.kaggle.com/fanantenanaezra
+- Email: fanantenanaezra@gmail.com
+
+## Key Projects
+
+- **Irooa** (https://irooa.com): B2B agricultural marketplace & autonomous AI agents (Pydantic AI, FastAPI, OpenRouter, MCP, private SearXNG, LightGBM on 25,083 price records, ESP32 IoT sensors, four-state escrow state machine, Django/DRF across 16 apps, React 18/TypeScript, 1,240+ automated tests, multi-cloud deployment with AWS migration underway).
+- **Arovoly** (https://arovoly.vercel.app | https://github.com/rakotna/arovoly): Agricultural tracking and yield estimation web prototype deployed on Vercel and Render.
+- **Hack4Dev 2026** (https://www.kaggle.com/code/fanantenanaezra/building-age-classification): 1st Prize Low-Data F1 and Best Average F1 (Orange Digital Center) — building-age classification from Landsat satellite time series (STAR model with LightGBM and transductive spatial adaptation).
+- **ScolarAI** (https://github.com/rakotna/ScolarAi_Back | https://github.com/rakotna/M1-projet): Master's computer vision project — automated grading & digitization using YOLO11s-OBB, docTR, fine-tuned TrOCR (F1 0.97 recognition, F1 0.85 full pipeline), FastAPI, PostgreSQL, and Flutter.
+- **Signmada**: 3rd Place at Redshalk Inclusion 2026 Hackathon — 100% offline Kotlin Android app for Malagasy Sign Language communication and learning (871 signs, camera recognition, Malagasy text generation, STT/TTS).
+- **Interreg Poster 2026**: 2nd Interreg International Colloquium (University of Antananarivo) — coupled LightGBM price prediction, bounded deterministic counteroffer, SHA-256 canonical JSON, on-chain anchoring, IPFS, and ZK-SNARK range proof.
+
+## Experience & Education
+
+- **Orange Summer Challenge (2026)**: Intern, Full-Stack & AI Developer (Pydantic AI, n8n, webhooks, cron, OpenRouter, Heroku, Cloudflare, Railway).
+- **Sendbazar (2025 – 2026)**: Full-Stack Developer — Softiceo ERP (Angular, Spring Boot, PostgreSQL) and Lovapi marketplace migration (WordPress to React/TypeScript & Laravel).
+- **North Doany Discovery Hackathon (2025)**: 1st Place, Technical Lead (reduced API latency by 40%).
+- **Val'OR (2025)**: Intern, Mobile & API Developer (+60% UX improvement on Flutter/Figma, REST APIs, mentoring).
+- **Freelance & Client Projects (2023 – 2025)**: Custom Python/FastAPI, Django, React, PostgreSQL solutions; 40% latency reduction on critical APIs.
+- **Education**: M2 Computer Security & AI (ENSET, University of Antsiranana, in progress), 42 Antananarivo (since 2026), BSc Mathematics & Computer Science (Valedictorian, highest honours, 2021 – 2024).

@@ -1,4 +1,4 @@
-import { PROFILE, type Lang } from "./content";
+import { CONTENT, PROFILE, type Lang } from "./content";
 
 export const SITE = "https://www.rakotna.me";
 export const LANG_PATH: Record<Lang, string> = { fr: "/", en: "/en/" };
@@ -7,61 +7,94 @@ export function langFromPath(pathname: string): Lang {
   return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "fr";
 }
 
-const META: Record<Lang, { title: string; description: string; ogDescription: string; locale: string }> = {
+const META: Record<
+  Lang,
+  { title: string; description: string; ogDescription: string; imageAlt: string; locale: string }
+> = {
   fr: {
     title: "Ezra Rakotoarimanga · Développeur IA & full-stack",
     description:
-      "Développeur IA & full-stack à Antananarivo (Madagascar), ouvert au freelance et au CDI. Agents IA, automatisation, applications web et télédétection agricole. 1er prix Hack4Dev 2026.",
+      "Développeur IA & full-stack (3 ans d'expérience) à Antananarivo, ouvert au freelance et au CDI. Agents IA, automatisation n8n, React/TypeScript, Python, Java et Vision par ordinateur. Lauréat Hack4Dev & Redshalk Inclusion 2026.",
     ogDescription:
-      "Agents IA, automatisation et applications web pour l'agriculture et les PME. Freelance et CDI, à distance.",
+      "3 ans d'expérience · Agents IA, automatisation n8n et applications web/mobiles (React, TypeScript, Python, Java). Freelance et CDI.",
+    imageAlt: "Ezra Fanantenana Rakotoarimanga — Développeur IA & full-stack",
     locale: "fr_FR",
   },
   en: {
     title: "Ezra Rakotoarimanga · AI & Full-Stack Developer",
     description:
-      "AI & full-stack developer based in Antananarivo, Madagascar, open to freelance and full-time roles. AI agents, automation, web apps and agricultural remote sensing. 1st prize Hack4Dev 2026.",
+      "AI & full-stack developer (3 years experience) in Antananarivo, open to freelance and full-time roles. AI agents, n8n automation, React/TypeScript, Python, Java, and Computer Vision. Hack4Dev & Redshalk Inclusion 2026 winner.",
     ogDescription:
-      "AI agents, automation and web applications for agriculture and SMEs. Freelance or full-time, remote.",
+      "3 years experience · AI agents, n8n automation, and web/mobile apps (React, TypeScript, Python, Java). Freelance or full-time.",
+    imageAlt: "Ezra Fanantenana Rakotoarimanga — AI & Full-Stack Developer",
     locale: "en_US",
   },
 };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-/** Données structurées schema.org (ProfilePage + Person) pour les résultats Google. */
+/** Données structurées schema.org (ProfilePage + Person + Projets) pour les résultats Google. */
 function jsonLd(lang: Lang) {
+  const m = META[lang];
+  const content = CONTENT[lang];
+  const projectList = content.projects.map((p, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    item: {
+      "@type": "CreativeWork",
+      name: p.name,
+      headline: p.tag,
+      description: `${p.problem} ${p.solution} ${p.result}`,
+      keywords: p.stack.join(", "),
+      url: p.links[0]?.href ?? `${SITE}${LANG_PATH[lang]}#projets`,
+      ...(p.images[0] ? { image: `${SITE}/projects/${p.images[0].src}.webp` } : {}),
+    },
+  }));
+
   const data = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: SITE + LANG_PATH[lang],
     inLanguage: lang,
+    description: m.description,
     mainEntity: {
       "@type": "Person",
       name: PROFILE.name,
-      alternateName: "Ezra Rakotoarimanga",
+      alternateName: ["Ezra Rakotoarimanga", "rakotna", "Ezra Fanantenana RAKOTOARIMANGA"],
       jobTitle: lang === "fr" ? "Développeur IA & full-stack" : "AI & Full-Stack Developer",
+      description: content.pitch,
       url: SITE + "/",
       image: SITE + "/profile.webp",
       email: "mailto:" + PROFILE.email,
       address: { "@type": "PostalAddress", addressLocality: "Antananarivo", addressCountry: "MG" },
       sameAs: [PROFILE.github, PROFILE.linkedin, "https://www.kaggle.com/fanantenanaezra"],
+      hasOccupation: {
+        "@type": "Occupation",
+        name: lang === "fr" ? "Ingénieur IA & Développeur Full-Stack" : "AI Engineer & Full-Stack Developer",
+        skills: "Pydantic AI, MCP, OpenRouter, n8n, React, TypeScript, Node.js, Python, Django, FastAPI, Java, Spring Boot, Docker, AWS, Computer Vision",
+      },
       alumniOf: [
-        { "@type": "CollegeOrUniversity", name: "Université d'Antsiranana" },
+        { "@type": "CollegeOrUniversity", name: "ENSET, Université d'Antsiranana" },
         { "@type": "EducationalOrganization", name: "42 Antananarivo" },
       ],
       award: [
         "1er prix Hack4Dev 2026 (Data Science) – Orange Digital Center",
-        "1er prix Hackathon North Doany Discovery 2025",
         "2e prix Orange Summer Challenge 2026",
         "3e place Hackathon Redshalk Inclusion 2026 – Signmada",
+        "1er prix Hackathon North Doany Discovery 2025",
       ],
       knowsAbout: [
         "Agents IA",
         "LLMOps",
         "Pydantic AI",
         "Model Context Protocol",
+        "OpenRouter",
+        "SearXNG",
         "n8n",
+        "Webhooks & Cron",
         "Computer Vision",
+        "YOLO11s-OBB",
+        "TrOCR",
         "LightGBM",
         "Remote Sensing",
         "Django",
@@ -72,12 +105,37 @@ function jsonLd(lang: Lang) {
         "Angular",
         "Spring Boot",
         "Kotlin",
+        "Flutter",
+        "Docker",
+        "PostgreSQL",
+        "AWS",
       ],
       knowsLanguage: ["fr", "mg", "en"],
+    },
+    hasPart: {
+      "@type": "ItemList",
+      name: content.sections.projects,
+      itemListElement: projectList,
     },
   };
   // « < » échappé pour ne jamais fermer la balise <script> par accident
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+/** Retourne les images indexables d'une langue pour le sitemap XML. */
+export function getSitemapImages(lang: Lang): Array<{ loc: string; title: string }> {
+  const images: Array<{ loc: string; title: string }> = [
+    { loc: `${SITE}/profile.webp`, title: META[lang].imageAlt },
+  ];
+  for (const project of CONTENT[lang].projects) {
+    for (const img of project.images) {
+      images.push({
+        loc: `${SITE}/projects/${img.src}.webp`,
+        title: `${project.name} — ${img.alt}`,
+      });
+    }
+  }
+  return images;
 }
 
 /** Balises <head> propres à une langue : titre, description, canonical, hreflang, Open Graph, JSON-LD. */
@@ -88,6 +146,8 @@ export function renderHead(lang: Lang): string {
   return [
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
+    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
+    `<meta name="author" content="${esc(PROFILE.name)}" />`,
     `<link rel="canonical" href="${url}" />`,
     `<link rel="alternate" hreflang="fr" href="${SITE}${LANG_PATH.fr}" />`,
     `<link rel="alternate" hreflang="en" href="${SITE}${LANG_PATH.en}" />`,
@@ -98,6 +158,7 @@ export function renderHead(lang: Lang): string {
     `<meta property="og:title" content="${esc(m.title)}" />`,
     `<meta property="og:description" content="${esc(m.ogDescription)}" />`,
     `<meta property="og:image" content="${SITE}/og-image.jpg" />`,
+    `<meta property="og:image:alt" content="${esc(m.imageAlt)}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:locale" content="${m.locale}" />`,
@@ -106,6 +167,7 @@ export function renderHead(lang: Lang): string {
     `<meta name="twitter:title" content="${esc(m.title)}" />`,
     `<meta name="twitter:description" content="${esc(m.ogDescription)}" />`,
     `<meta name="twitter:image" content="${SITE}/og-image.jpg" />`,
+    `<meta name="twitter:image:alt" content="${esc(m.imageAlt)}" />`,
     `<script type="application/ld+json">${jsonLd(lang)}</script>`,
   ].join("\n    ");
 }

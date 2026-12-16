@@ -47,6 +47,20 @@ const IMAGES: Record<string, { file: string; fr: string; en: string }[]> = {
     },
     { file: "scolarai-connexion", fr: "Écran de connexion", en: "Sign-in screen" },
   ],
+  signmada: [
+    {
+      file: "signmada-poster",
+      fr: "Signmada : communication bidirectionnelle 100 % hors ligne en langue des signes malagasy",
+      en: "Signmada: 100% offline bidirectional Malagasy Sign Language communication",
+    },
+  ],
+  interreg: [
+    {
+      file: "interreg-poster",
+      fr: "Poster Interreg 2026 : synergie entre modélisation prédictive, agents autonomes et certification décentralisée",
+      en: "Interreg 2026 Poster: synergy between predictive modeling, autonomous agents, and decentralized certification",
+    },
+  ],
 };
 
 export function projectImages(key: keyof typeof IMAGES, lang: Lang): ProjectImage[] {
